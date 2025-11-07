@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>BookMyShow Clone - Kannada Movies</title>
+    <!-- Tailwind CDN for quick styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* BookMyShow-like palette */
+      :root{
+        --bms-bg: #0f1724;
+        --bms-accent:#f97316; /* orange */
+        --card:#0b1220;
+      }
+      body{ background: linear-gradient(180deg, #071029 0%, #071a2a 100%); color: #e6eef8; }
+      .bms-btn{ background: var(--bms-accent); color: white; padding: 0.5rem 1rem; border-radius: 8px; font-weight:600; }
+      .movie-card{ background: rgba(255,255,255,0.03); border-radius: 12px; padding: 0.75rem; }
+      .poster{ border-radius: 8px; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
