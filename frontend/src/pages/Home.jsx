@@ -18,28 +18,28 @@ export default function Home(){
   
   return (
     <div className="p-6">
-      <h1 className="text-3xl font-bold mb-4">Now Showing — Kannada</h1>
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+      <h1 className="text-3xl font-bold mb-6">Now Showing — Kannada</h1>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {movies.map(m=>(
-          <div key={m._id} className="movie-card">
+          <div key={m._id} className="movie-card bg-gray-900/50 rounded-xl overflow-hidden transition-transform hover:scale-[1.02]">
             <img 
               src={m.poster} 
               alt={m.title} 
               className="poster w-full h-64 object-cover" 
               onError={handleImageError}
             />
-            <div className="mt-3">
+            <div className="p-4">
               <div className="flex justify-between items-start">
                 <div>
                   <h3 className="text-xl font-semibold">{m.title}</h3>
-                  <div className="text-sm opacity-70">{m.genre} • {m.duration}</div>
+                  <div className="text-sm opacity-70 mt-1">{m.genre} • {m.duration}</div>
                 </div>
-                <div className="text-lg font-bold">{m.rating}/10</div>
+                <div className="text-lg font-bold text-orange-400">{m.rating}/10</div>
               </div>
-              <p className="mt-2 text-sm opacity-80">{m.description.slice(0,140)}...</p>
-              <div className="mt-3 flex gap-2">
-                <Link to={'/movie/'+m._id} className="bms-btn">Book Tickets</Link>
-                <a href={m.poster} target="_blank" rel="noreferrer" className="px-3 py-2 border rounded ml-auto">Poster</a>
+              <p className="mt-3 text-sm opacity-80 line-clamp-2">{m.description}</p>
+              <div className="mt-4 flex gap-2">
+                <Link to={'/movie/'+m._id} className="bms-btn flex-1 text-center">View Details</Link>
+                <a href={m.poster} target="_blank" rel="noreferrer" className="px-3 py-2 border border-gray-600 rounded hover:bg-gray-800 transition">Poster</a>
               </div>
             </div>
           </div>

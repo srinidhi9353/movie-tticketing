@@ -9,6 +9,8 @@ const movieSchema = new mongoose.Schema({
   poster: String,
   description: String,
   rating: Number,
+  cast: [String],
+  director: String,
   shows: [{ screenName: String, time: String, price: Number, seatsLeft: Number }]
 });
 
